@@ -287,11 +287,17 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
  for(const m of modes){
   await setMode(m.name)
   const email=page.locator('#auth-email')
+  await expect(page.locator('.auth-panel')).toHaveCSS('border-radius','20px')
+  await expect(email).toHaveCSS('border-radius','8px')
+  await expect(page.locator('#toggle-password')).toHaveCSS('border-radius','4px')
   await email.hover()
   await expect(email).toHaveCSS('background-color',m.hover)
   const eye=page.locator('#toggle-password')
   await eye.hover()
   await expect(eye).toHaveCSS('background-color',m.hover)
+  const submit=page.getByRole('button',{name:'Sign in',exact:true})
+  await submit.hover()
+  await expect(submit).toHaveCSS('background-color',m.name==='dark'?'rgb(214, 217, 225)':'rgb(55, 58, 66)')
  }
  await login(page)
  for(const m of modes){
@@ -301,7 +307,11 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   const expectedMinor=m.name==='dark'?'rgb(133, 136, 145)':'rgb(153, 153, 153)'
   await expect(page.locator('.jira-priority--minor').first()).toHaveCSS('color',expectedText)
   await expect(page.locator('.jira-priority--minor .jira-priority-dot').first()).toHaveCSS('background-color',expectedMinor)
+  await expect(page.locator('.stat').first()).toHaveCSS('border-radius','20px')
+  await expect(page.locator('.main-topic')).toHaveCSS('border-radius','12px')
+  await expect(page.locator('.main-topic-meta .jira-priority')).toHaveCSS('border-radius','16px')
   const filter=page.locator('.topic-filters .dropdown-trigger')
+  await expect(filter).toHaveCSS('border-radius','8px')
   await filter.hover()
   await expect(filter).toHaveCSS('background-color',m.hover)
   const chevron=async(locator,pseudo=null)=>{
@@ -315,6 +325,7 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   await page.locator('#info').click()
   await expect(page.locator('#method')).toHaveCSS('box-shadow',m.shadow+' '+m.popover)
   await expect(page.locator('#method')).toHaveCSS('border-top-color',m.hover)
+  await expect(page.locator('#method')).toHaveCSS('border-radius','12px')
   await page.keyboard.press('Escape')
   await page.locator('#topic-search').fill('Email integration')
   const topic=page.locator('.topic-toggle')
@@ -351,6 +362,9 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   await close.hover()
   await expect(close).toHaveCSS('background-color',m.hover)
   await expect(page.locator('#ticket-panel .drawer-header')).toHaveCSS('border-bottom-color',m.hover)
+  await expect(page.locator('#ticket-panel')).toHaveCSS('border-radius','20px')
+  await expect(close).toHaveCSS('border-radius','8px')
+  await expect(page.locator('#ticket-panel .drawer-contact')).toHaveCSS('border-radius','12px')
   await expect.poll(direction).toBe('down')
   await page.setViewportSize({width:800,height:1000})
   await expect.poll(direction).toBe('down')

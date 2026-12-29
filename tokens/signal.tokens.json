@@ -361,18 +361,6 @@
         "hex": "#89B3F5"
       }
     },
-    "neutral-725": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.21176470588235294,
-          0.21176470588235294,
-          0.21176470588235294
-        ],
-        "alpha": 1,
-        "hex": "#363636"
-      }
-    },
     "neutral-300": {
       "$value": {
         "colorSpace": "srgb",
@@ -877,7 +865,7 @@
       "$value": "{palette.neutral-100}"
     },
     "background-action-hover": {
-      "$value": "{palette.neutral-725}"
+      "$value": "{palette.neutral-750}"
     },
     "focus-halo": {
       "$value": "{palette.neutral-950-alpha-15}"

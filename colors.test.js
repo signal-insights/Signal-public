@@ -23,7 +23,7 @@ test('base palette has unique RGBA values and exact alpha channels',()=>{
   for(const [i,component] of components.entries())assert.ok(Math.abs(component-parseInt(rgba.slice(1+i*2,3+i*2),16)/255)<1e-6)
   assert.ok(Math.abs(alpha-parseInt(rgba.slice(7,9),16)/255)<1e-6)
  }
- assert.equal(seen.size,42)
+ assert.equal(seen.size,41)
 })
 
 test('light and dark have identical semantic role names and explicitly alias the shared palette',()=>{
@@ -49,6 +49,7 @@ test('alpha-bearing and chevron roles are generated from the exact authored prim
   'shadow-popover':['#1919191A','#00000066'],
   'text-secondary':['#606060','#A9ADB7'],
   'background-control-hover':['#EAEAEA','#373A42'],
+  'background-action-hover':['#373A42','#D6D9E1'],
   'border-subtle':['#EAEAEA','#373A42']
  }
  const css=fs.readFileSync(new URL('./src/design-tokens.css',import.meta.url),'utf8')
@@ -69,6 +70,8 @@ test('alpha-bearing and chevron roles are generated from the exact authored prim
  }
  const darkRoles=['semantic-palette','semantic-labels'].flatMap(group=>values(tokens['dark-mode'][group]).map(([,token])=>token.$value))
  assert.equal(new Set(darkRoles).size,26)
+ const lightRoles=['semantic-palette','semantic-labels'].flatMap(group=>values(tokens[group]).map(([,token])=>token.$value))
+ assert.equal(new Set(lightRoles).size,22)
  assert.doesNotMatch(css,/--semantic-labels-label-text:/)
  for(const code of ['%23606060','%23A9ADB7'])assert.ok(css.includes(code))
  for(const name of ['style.css','dark-theme.css','chevron.svg']){

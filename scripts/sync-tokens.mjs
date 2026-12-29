@@ -35,6 +35,10 @@ for(const [name,token] of Object.entries(tokens.space)){
  if(name==='$type')continue
  lines.push(` --space-${name}:${dimension(token.$value)};`)
 }
+for(const [name,token] of Object.entries(tokens.radius)){
+ if(name==='$type')continue
+ lines.push(` --radius-${name}:${dimension(token.$value)};`)
+}
 for(const [name,token] of Object.entries(tokens.typography)){
  if(name==='$type')continue
  const t=token.$value

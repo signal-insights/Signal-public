@@ -20,9 +20,9 @@ All variables beginning with `VITE_` are included in browser code as public valu
 
 ## Design tokens
 
-One shared palette contains 42 unique RGBA values. Both themes resolve the same 31 semantic roles (22 distinct values in Light, 26 in Dark) to that palette, including interaction colors, translucent overlays and shadows. Generated CSS is checked by tests. The light theme uses #606060 for secondary text and retains its original #999999 focus color by design choice. The light focus color has less than 3:1 contrast on pale surfaces; full WCAG compliance is not claimed. Dark control hover, subtle dividers and the unknown Jira badge fallback use #373A42. Jira badge text uses the shared `text-primary` role (#F3F4F6 in Dark, #191919 in Light); the Dark Minor dot uses #858891 (3.89:1 contrast on its regular badge background #2B2D32). Other colors remain unchanged.
+One shared palette contains 41 unique RGBA values. Both themes resolve the same 31 semantic roles (22 distinct values in Light, 26 in Dark) to that palette, including interaction colors, translucent overlays and shadows. Generated CSS is checked by tests. The light theme uses #606060 for secondary text and retains its original #999999 focus color by design choice. The light focus color has less than 3:1 contrast on pale surfaces; full WCAG compliance is not claimed. Dark control hover, subtle dividers and the unknown Jira badge fallback use #373A42. Jira badge text uses the shared `text-primary` role (#F3F4F6 in Dark, #191919 in Light); the Dark Minor dot uses #858891 (3.89:1 contrast on its regular badge background #2B2D32). Light Sign in hover also uses #373A42; other colors remain unchanged. The radius scale (4/8/12/16/20/24 px) is generated as `--radius-*` variables and used by components without changing their shape; square corners, circles and pill shapes are preserved.
 
-All 42 base values map to at least one runtime role across the two themes; unused base values were removed after review. No separate success state is implemented. All 31 semantic roles have consumers in component styles or the generator.
+All 41 base values map to at least one runtime role across the two themes; unused base values were removed after review. No separate success state is implemented. All 31 semantic roles have consumers in component styles or the generator.
 
 - `background-surface`: panels, widgets, header, menus and dialogs; `background-subtle`: table headers/details, normal fields, known Jira badges and row hover.
 - `border-default`: menu boundary, stronger separators and pressed menu option; `border-subtle`: table/list dividers; `border-interactive`: keyboard focus only, with `focus-halo` as a separate translucent outer ring.
@@ -33,7 +33,7 @@ All 42 base values map to at least one runtime role across the two themes; unuse
 
 ## Checks and production build
 
-- `pnpm test` runs 48 fast automated checks and verifies generated design tokens.
+- `pnpm test` runs 49 fast automated checks and verifies generated design tokens.
 - `pnpm build` runs the fast checks and creates `dist/`.
 - `pnpm test:smoke` runs 5 checks of the resulting build.
 - `pnpm exec playwright install chromium` installs the browser.

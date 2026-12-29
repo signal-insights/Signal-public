@@ -12,7 +12,7 @@
  --semantic-palette-border-subtle:#EAEAEA;
  --semantic-palette-background-selected:#EEEEEE;
  --semantic-palette-background-control-hover:#EAEAEA;
- --semantic-palette-background-action-hover:#363636;
+ --semantic-palette-background-action-hover:#373A42;
  --semantic-palette-focus-halo:#19191926;
  --semantic-palette-search-highlight-background:#FFE19B;
  --semantic-palette-search-highlight-foreground:#332208;
@@ -41,6 +41,12 @@
  --space-32:32px;
  --space-40:40px;
  --space-48:48px;
+ --radius-4:4px;
+ --radius-8:8px;
+ --radius-12:12px;
+ --radius-16:16px;
+ --radius-20:20px;
+ --radius-24:24px;
  --text-display-size:36px;
  --text-display-line-height:44px;
  --text-display-weight:500;

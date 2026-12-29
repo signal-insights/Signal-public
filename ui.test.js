@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import {dropdown,dropdownMenu,dropdownOption,topicSearch,tableHeader,indicators,topicsPanel,dashboardPeriod,pageHeader,importanceSelect,importanceBadge,importantTopicsCard,priorityChip,ticketDrawerContent,ticketListHeader,ticketRow} from './src/ui.js'
 
 test('dropdown retains selected value and escapes options',()=>{
@@ -155,4 +156,18 @@ test('ticket list provides lightweight non-sortable column headings in display o
  const html=ticketListHeader()
  assert.match(html,/<span>Ticket<\/span><span>Company<\/span><span>Description<\/span><span>Date<\/span><span>Jira priority<\/span>/)
  assert.doesNotMatch(html,/<button|data-top-sort/)
+})
+
+
+test('approved radius scale is generated and used by component styles',()=>{
+ const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8')
+ const radii=JSON.parse(read('./tokens/signal.tokens.json')).radius
+ const values=Object.entries(radii).filter(([key])=>key!=='$type')
+ assert.deepEqual(values.map(([key])=>Number(key)),[4,8,12,16,20,24])
+ const css=read('./src/design-tokens.css'), components=read('./src/style.css')
+ for(const [key,token] of values)assert.ok(css.includes('--radius-'+key+':'+token.$value.value+token.$value.unit+';'))
+ for(const match of components.matchAll(/border-(?:[\w-]+-)?radius\s*:\s*([^;}\n]+)/g)){
+  assert.doesNotMatch(match[1],/(?<![\w-])(?:4|8|12|16|20|24)px\b/,'Scale radii must use generated variables')
+  for(const [,key] of match[1].matchAll(/var\(--radius-(\d+)\)/g))assert.ok(radii[key])
+ }
 })

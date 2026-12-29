@@ -58,7 +58,7 @@ jobs:
           SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           pnpm test:e2e
-          SIGNAL_E2E_SAME_CREDENTIALS=1 pnpm test:e2e --grep 'demo access typography'
+          SIGNAL_E2E_SAME_CREDENTIALS=1 pnpm test:e2e --grep 'demo access typography|demo pending CTA|demo copy is opt-in'
       - name: Build sanitized component catalog
         env:
           SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}

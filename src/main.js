@@ -5,6 +5,7 @@ import {createSignalClient} from './supabase.js'
 import {escapeHtml,formatDate as fmt,importanceSelect,ticketDrawerContent,ticketListHeader,ticketPagination,ticketRow,ticketSelect,topicRow,topicSearch,indicators,importantTopicsCard,tableHeader,topicsPanel,dashboardPeriod,pageHeader} from './ui.js'
 import {enhanceControls,focusDropdown} from './controls.js'
 import {initializeTheme} from './theme.js'
+import {bindDemoCopy} from './demo-copy.js'
 const $=s=>document.querySelector(s)
 $('#page-header').innerHTML=pageHeader()
 initializeTheme(document.documentElement,$('#theme-toggle'))
@@ -303,11 +304,18 @@ function showPassword(visible){
 passwordToggle.onclick=()=>showPassword(passwordInput.type==='password')
 
 let demoEmail='',demoPassword='',loginBusy=false
+const hasDemoCredentials=()=>Boolean(demoEmail&&demoPassword)
 const syncLoginButton=()=>{
  loginButton.disabled=loginBusy||!supabase||!authReady||Boolean(currentUser)||!emailInput.value.trim()||!passwordInput.value
+ if(hasDemoCredentials()){
+  loginButton.textContent=loginBusy?'Entering demo…':'Enter demo'
+  loginButton.setAttribute('aria-busy',String(loginBusy))
+ }
 }
 authForm.addEventListener('input',syncLoginButton)
 authForm.addEventListener('change',syncLoginButton)
+
+const resetDemoCopy=bindDemoCopy($('#auth-demo'),hasDemoCredentials)
 
 // Публичный демонстрационный аккаунт: включается только явно.
 if(import.meta.env.VITE_PUBLIC_DEMO==='true'){
@@ -325,6 +333,8 @@ if(import.meta.env.VITE_PUBLIC_DEMO==='true'){
   $('#auth-instructions').textContent='Use only the demo credentials below to sign in. You do not need to enter your own personal details.'
   demoEmail=email
   demoPassword=password
+  $('#auth-heading').textContent='Enter the Signal demo'
+  syncLoginButton()
  }
 }
 
@@ -357,6 +367,8 @@ function applySession(session){
  if(!next)emailInput.value=demoEmail
  authPanel.hidden=Boolean(next)
  authForm.hidden=Boolean(next)
+ resetDemoCopy()
+ $('#page-header').classList.toggle('login-logo-wave',!next)
  authStatus.textContent=''
  authStatus.removeAttribute('data-state')
  syncLoginButton()
@@ -369,7 +381,7 @@ authForm.onsubmit=async event=>{
  syncLoginButton()
  emailInput.disabled=passwordInput.disabled=true
  authStatus.removeAttribute('data-state')
- authStatus.textContent='Signing in…'
+ authStatus.textContent=hasDemoCredentials()?'':'Signing in…'
  try{
   const {data,error}=await supabase.auth.signInWithPassword({email:emailInput.value.trim(),password:passwordInput.value})
   if(error)throw error
@@ -378,9 +390,9 @@ authForm.onsubmit=async event=>{
  }catch(error){
   if(!currentUser){
    authStatus.dataset.state='error'
-   authStatus.textContent=error?.code==='invalid_credentials'?'Incorrect email or password.':
+   authStatus.textContent=error?.code==='invalid_credentials'?(hasDemoCredentials()?'Copy the demo credentials provided below and try again.':'Incorrect email or password.'):
     error?.code==='email_not_confirmed'?'The account email is not confirmed. Contact your administrator.':
-    'Could not sign in. Check your credentials and internet connection.'
+    hasDemoCredentials()?'Could not sign in right now. Check your connection and try again.':'Could not sign in. Check your credentials and internet connection.'
   }
  }finally{
   if(currentUser)passwordInput.value=''

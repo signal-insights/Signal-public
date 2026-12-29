@@ -49,6 +49,77 @@ async function login(page){
  await expect(page.locator('#dashboard')).toBeVisible()
 }
 
+test('demo access typography and mobile header use the agreed styles in both themes',async({page})=>{
+ const tagline=page.locator('header .wrap>span'),logo=page.getByRole('link',{name:'Signal, home'})
+ const checkHeader=async()=>{
+  for(const width of [1440,651,650,375,320]){
+   await page.setViewportSize({width,height:900})
+   await expect(logo).toBeVisible()
+   if(width>650){await expect(tagline).toBeVisible();await expect(tagline).toHaveCSS('border-inline-start-width','1px')}
+   else await expect(tagline).toBeHidden()
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  }
+ }
+ for(const mode of ['light','dark']){
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,mode)
+  await page.setViewportSize({width:1440,height:900})
+  await expect(page.locator('#auth-demo')).toBeVisible()
+  const heading=page.locator('#auth-demo strong')
+  await expect(heading).toHaveCSS('font-size','15px')
+  await expect(heading).toHaveCSS('line-height','20px')
+  await expect(heading).toHaveCSS('margin-bottom','8px')
+  const shared=page.locator('#demo-shared'),separate=page.locator('#demo-separate')
+  const primary=mode==='dark'?'rgb(243, 244, 246)':'rgb(25, 25, 25)'
+  const secondary=mode==='dark'?'rgb(169, 173, 183)':'rgb(96, 96, 96)'
+  if(demoEmail===demoPassword){
+   await expect(shared).toBeVisible()
+   await expect(separate).toBeHidden()
+   const hint=shared.locator('p'),code=shared.locator('code')
+   await expect(hint).toHaveText('Use the same value for email and password.')
+   await expect(code).toHaveText(demoEmail)
+   await expect(hint).toHaveCSS('font-size','12px')
+   await expect(hint).toHaveCSS('line-height','16px')
+   await expect(hint).toHaveCSS('color',secondary)
+   await expect(code).toHaveCSS('font-size','15px')
+   await expect(code).toHaveCSS('line-height','20px')
+   await expect(code).toHaveCSS('color',primary)
+   await expect(shared).toHaveCSS('gap','4px')
+   expect(await page.locator('#auth-demo').innerText()).toContain(demoEmail)
+   expect((await page.locator('#auth-demo').innerText()).split(demoEmail).length-1).toBe(1)
+  }else{
+   await expect(shared).toBeHidden()
+   await expect(separate).toBeVisible()
+   await expect(separate.locator('p>span')).toHaveText(['Email:','Password:'])
+   await expect(separate.locator('code')).toHaveText([demoEmail,demoPassword])
+   for(const i of [0,1]){
+    await expect(separate.locator('p>span').nth(i)).toHaveCSS('font-size','12px')
+    await expect(separate.locator('p>span').nth(i)).toHaveCSS('line-height','16px')
+    await expect(separate.locator('p>span').nth(i)).toHaveCSS('color',secondary)
+    await expect(separate.locator('code').nth(i)).toHaveCSS('font-size','15px')
+    await expect(separate.locator('code').nth(i)).toHaveCSS('line-height','20px')
+    await expect(separate.locator('code').nth(i)).toHaveCSS('color',primary)
+    await expect(separate.locator('p').nth(i)).toHaveCSS('gap','8px')
+   }
+  }
+  for(const width of [1440,375,320]){
+   await page.setViewportSize({width,height:900})
+   expect(await page.locator('#auth-demo').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true)
+   if(demoEmail!==demoPassword){
+    const [first,second]=await Promise.all([separate.locator('code').first().boundingBox(),separate.locator('code').last().boundingBox()])
+    expect(Math.abs(first.x-second.x)).toBeLessThan(1)
+   }
+  }
+  await checkHeader()
+ }
+ await page.setViewportSize({width:1440,height:900})
+ await login(page)
+ for(const mode of ['light','dark']){
+  await page.evaluate(value=>document.documentElement.dataset.theme=value,mode)
+  await checkHeader()
+  await expect(page.getByRole('button',{name:'Sign out',exact:true})).toBeVisible()
+ }
+})
+
 test('invalid password shows an error without opening the dashboard',async({page})=>{
  await page.locator('#auth-password').fill('incorrect-fixture')
  await page.getByRole('button',{name:'Sign in',exact:true}).click()

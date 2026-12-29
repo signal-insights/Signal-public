@@ -56,7 +56,9 @@ jobs:
       - name: Run isolated browser tests
         env:
           SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: pnpm test:e2e
+        run: |
+          pnpm test:e2e
+          SIGNAL_E2E_SAME_CREDENTIALS=1 pnpm test:e2e --grep 'demo access typography'
       - name: Build sanitized component catalog
         env:
           SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}

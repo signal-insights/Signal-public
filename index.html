@@ -32,8 +32,14 @@ try {
  <p id="auth-status" role="status">Checking sign-in…</p>
  <aside class="auth-demo" id="auth-demo" hidden aria-label="Demo access">
   <strong>Demo access</strong>
-  <p>Email: <code id="demo-email"></code></p>
-  <p>Password: <code id="demo-password"></code></p>
+  <div class="demo-shared" id="demo-shared" hidden>
+   <p>Use the same value for email and password.</p>
+   <code id="demo-shared-value"></code>
+  </div>
+  <div id="demo-separate" hidden>
+   <p><span>Email:</span><code id="demo-email"></code></p>
+   <p><span>Password:</span><code id="demo-password"></code></p>
+  </div>
  </aside>
 </section>
 <div id="dashboard-load" hidden>

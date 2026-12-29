@@ -313,8 +313,14 @@ authForm.addEventListener('change',syncLoginButton)
 if(import.meta.env.VITE_PUBLIC_DEMO==='true'){
  const email=import.meta.env.VITE_DEMO_EMAIL,password=import.meta.env.VITE_DEMO_PASSWORD
  if(email&&password){
-  $('#demo-email').textContent=email
-  $('#demo-password').textContent=password
+  if(email===password){
+   $('#demo-shared-value').textContent=email
+   $('#demo-shared').hidden=false
+  }else{
+   $('#demo-email').textContent=email
+   $('#demo-password').textContent=password
+   $('#demo-separate').hidden=false
+  }
   $('#auth-demo').hidden=false
   $('#auth-instructions').textContent='Use only the demo credentials below to sign in. You do not need to enter your own personal details.'
   demoEmail=email

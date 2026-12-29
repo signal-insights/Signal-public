@@ -19,3 +19,13 @@ export const TicketFilters={
   ${ticketSelect('order','Sort by',[['newest','Newest first'],['oldest','Oldest first'],['priority','Jira priority']], 'newest')}
  </div>`,{width:700}),
 }
+
+
+export const DemoAccess={
+ name:'Demo access',
+ render:()=>preview(`<section class="auth-panel"><aside class="auth-demo" aria-label="Demo access"><strong>Demo access</strong><div class="demo-shared" id="demo-shared"><p>Use the same value for email and password.</p><code>visitor@example.test</code></div></aside></section>`,{width:420}),
+}
+export const DemoAccessSeparate={
+ name:'Demo access · Different credentials',
+ render:()=>preview(`<section class="auth-panel"><aside class="auth-demo" aria-label="Demo access"><strong>Demo access</strong><div id="demo-separate"><p><span>Email:</span><code>visitor@example.test</code></p><p><span>Password:</span><code>fixture-only</code></p></div></aside></section>`,{width:420}),
+}

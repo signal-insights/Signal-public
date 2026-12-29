@@ -37,7 +37,7 @@ All 41 base values map to at least one runtime role across the two themes; unuse
 - `pnpm build` runs the fast checks and creates `dist/`.
 - `pnpm test:smoke` runs 5 checks of the resulting build.
 - `pnpm exec playwright install chromium` installs the browser.
-- `pnpm test:e2e` runs 9 isolated browser tests with simulated authentication.
+- `pnpm test:e2e` runs 10 isolated browser tests with simulated authentication. `SIGNAL_E2E_SAME_CREDENTIALS=1 pnpm test:e2e --grep 'demo access typography'` additionally verifies the shared-value presentation.
 - `pnpm test:live` checks the deployed app with real demo authentication; provide the published HTTPS Pages URL as `E2E_BASE_URL` and the dedicated demo account through `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` (never commit these values).
 - `pnpm audit` checks dependencies; `pnpm audit --prod` checks production dependencies.
 - `pnpm preview` opens the production build locally.
@@ -48,4 +48,4 @@ All 41 base values map to at least one runtime role across the two themes; unuse
 
 In the repository settings, choose GitHub Actions as the Pages source. Add the public values in Settings → Secrets and variables → Actions → Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_EMAIL`, and `VITE_DEMO_PASSWORD`. The workflow runs on main or can be run manually from main, verifies the build and browser scenarios, builds and checks the sanitized static component catalog, and deploys only `dist/`. The catalog uses synthetic examples, no sign-in configuration or app dataset; once deployed, it is served at `/storybook/` under the app URL. On successful deployment, a separate browser test checks the actual published URL using repository Actions Secrets `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD`. It validates sign-in, dashboard metrics, topic search, expanded tickets, the ticket card and sign-out.
 
-The public demo credentials are deliberately visible to visitors. Do not enter credentials for a real account.
+The public demo credentials are deliberately visible to visitors. When the email and password are identical, Demo access displays the value once with the instruction “Use the same value for email and password.” Otherwise it shows two aligned labelled values. Do not enter credentials for a real account. At viewport widths up to 650 px, the header hides its tagline and divider while retaining the Signal brand. Storybook includes both Demo access states with fictional values only.

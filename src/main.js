@@ -18,7 +18,7 @@ const priorityFilterPrefix='priority:'
 let ticketControls={...defaultTicketControls}
 let topSort='label',topDescending=true
 let data,coverage,topic='',page=1,view,selectedTicket=null
-const desktopTicketView=matchMedia('(min-width:1025px)')
+const desktopTicketView=matchMedia('(min-width:651px)')
 const loadPanel=$('#dashboard-load'), loadStatus=$('#dashboard-status'), retry=$('#dashboard-retry')
 let supabase,currentUser=null,authReady=false,authEpoch=0
 retry.onclick=loadDashboard

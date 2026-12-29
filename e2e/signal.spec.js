@@ -86,3 +86,42 @@ test('login → search topic → expand → open ticket',async({page})=>{
  await expect(card.locator('article')).toContainText('Письма из корпоративной почты')
  await expect(card.getByRole('link',{name:'anna.sokolova@klever.example'})).toBeVisible()
 })
+
+test('ticket panel stays beside the table on tablets and uses an overlay on phones',async({page})=>{
+ await login(page)
+ const topic=page.locator('.topic-toggle').filter({hasText:'Email integration'})
+ await topic.click()
+ const trigger=page.locator('[data-ticket-id="CRM-0496"]')
+ await trigger.click()
+ const sidebar=page.locator('#ticket-panel')
+ const modal=page.locator('#drawer')
+ const verifyLayout=async(width)=>{
+  await page.setViewportSize({width,height:1000})
+  if(width>=651){
+   await expect(sidebar).toBeVisible()
+   await expect(modal).not.toHaveAttribute('open','')
+   const left=await page.locator('.workspace>.panel').boundingBox()
+   const right=await sidebar.boundingBox()
+   expect(right.x).toBeGreaterThanOrEqual(left.x+left.width)
+   expect(Math.abs(right.y-left.y)).toBeLessThan(1)
+   expect(Math.abs(right.height-left.height)).toBeLessThan(1)
+   await expect(sidebar.locator('.drawer-ticket-id')).toHaveText('CRM-0496')
+  }else{
+   await expect(sidebar).toHaveCount(0)
+   await expect(modal).toBeVisible()
+   await expect(modal.locator('.drawer-ticket-id')).toHaveText('CRM-0496')
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  expect(await page.locator('#topics-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true)
+ }
+ for(const width of [1440,1100,1024,900,800,768,651,650,375,651])await verifyLayout(width)
+ await page.keyboard.press('Escape')
+ await expect(sidebar).toHaveCount(0)
+ await expect(trigger).toBeFocused()
+ await page.locator('#theme-toggle').click()
+ await expect(page.locator('html')).toHaveAttribute('data-theme','light')
+ await trigger.click()
+ for(const width of [1440,1100,1024,900,800,768,651,650,375,651])await verifyLayout(width)
+ await sidebar.getByRole('button',{name:'Close',exact:true}).click()
+ await expect(trigger).toBeFocused()
+})

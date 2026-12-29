@@ -85,6 +85,9 @@ p{color:var(--muted);line-height:var(--text-body-line-height)}
 .workspace{display:grid;margin-top:var(--space-8)}
 .workspace.has-ticket{grid-template-columns:minmax(0,1fr) clamp(320px,33.333333%,400px);gap:var(--space-8);align-items:stretch}
 .ticket-panel{min-width:0;border-radius:20px;padding:var(--space-20);background:var(--surface);overflow-wrap:anywhere}
+@media(min-width:651px) and (max-width:1024px){
+ .workspace.has-ticket{grid-template-columns:minmax(0,1fr) clamp(240px,33.333333%,320px)}
+}
 .workspace.has-ticket #topics-scroll{min-width:0}
 .workspace.has-ticket .topics-table{width:100%;min-width:0}
 .workspace.has-ticket .topics-table th,.workspace.has-ticket .topics-table td{padding-inline:var(--space-4);overflow-wrap:anywhere}
@@ -414,6 +417,27 @@ h3{font-size:var(--body-size);color:var(--muted);margin:var(--space-24) 0 var(--
  .topic-priorities{grid-column:1/-1}
  .topic-details,.topics-table .topic-details td{display:block}
  .topics-table .topic-details td{padding:var(--space-8)}
+}
+/* Narrow tablet split: reuse the existing mobile topic layout inside the left panel. */
+@container (max-width:560px){
+ .workspace.has-ticket .topic-filters .search-field{flex:1 0 100%}
+ .workspace.has-ticket .topic-filters .dropdown{flex:1;min-width:0}
+ .workspace.has-ticket .topics-table,.workspace.has-ticket .topics-table thead,.workspace.has-ticket .topics-table tbody{display:block;min-width:0}
+ .workspace.has-ticket .topics-table thead tr{border-bottom:1px solid var(--semantic-palette-border-subtle);display:flex;flex-wrap:wrap;gap:var(--space-4);padding:var(--space-8) 0}
+ .workspace.has-ticket .topics-table thead th:nth-child(n){height:auto;width:auto;background:none;border:0;padding:var(--space-4)}
+ .workspace.has-ticket .topics-table thead th:first-child,.workspace.has-ticket .topics-table thead th:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .workspace.has-ticket .topic-row{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-4) var(--space-8);padding:var(--space-8);border-bottom:1px solid var(--semantic-palette-border-subtle)}
+ .workspace.has-ticket .topics-table .topic-row th,.workspace.has-ticket .topics-table .topic-row td{padding:0;border:0;min-width:0}
+ .workspace.has-ticket .topic-metric{font-size:var(--caption-size);text-align:left}
+ .workspace.has-ticket .topic-metric:nth-child(4){justify-self:end}
+ .workspace.has-ticket .mobile-label{display:inline;margin-right:var(--space-4);color:var(--muted);font-weight:500}
+ .workspace.has-ticket .topic-priorities{grid-column:1/-1}
+ .workspace.has-ticket .topic-details,.workspace.has-ticket .topics-table .topic-details td{display:block}
+ .workspace.has-ticket .topics-table .topic-details td{padding:var(--space-8)}
+ .workspace.has-ticket .topics-table tbody:last-child .topic-row:not(.active):hover{background:var(--semantic-palette-background-subtle)}
+ .workspace.has-ticket .topics-table tbody:last-child .topic-row:not(.active):hover>*{background:transparent}
+ .workspace.has-ticket .topics-table tbody:first-of-type .topic-row:not(.active){border-top-left-radius:8px;border-top-right-radius:8px}
+ .workspace.has-ticket .topics-table tbody:last-child .topic-row:not(.active){border-bottom-left-radius:8px;border-bottom-right-radius:8px}
 }
 @container (max-width:660px){
  .topic-ticket-header{display:none}

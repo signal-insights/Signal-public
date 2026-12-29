@@ -21,6 +21,7 @@ test('search has an explicit clear control for both empty and filled states',()=
  assert.match(topicSearch(),/<svg class="topic-search-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"/)
  assert.match(topicSearch(),/aria-label="Clear search" hidden/)
  assert.match(topicSearch('Почта'),/value="Почта"/)
+ assert.match(topicSearch('Почта'),/aria-label="Clear search"><svg width="16" height="16"/)
  assert.doesNotMatch(topicSearch('Почта'),/aria-label="Clear search" hidden/)
 })
 
@@ -136,7 +137,8 @@ test('important topic card shows blocker and ticket count without company count'
  const html=importantTopicsCard([{topic:'Импорт и экспорт',priority:'high',count:30,companies:22,visiblePriorities:[['Blocker',1]]}])
  assert.match(html,/Blocker/)
  assert.match(html,/30 tickets/)
- assert.match(html,/<span class="main-topic-title"><strong>Import and export<\/strong>\s*<svg class="main-topic-arrow"/)
+ assert.match(html,/<span class="main-topic-title"><strong>Import and export<\/strong><\/span>/)
+ assert.doesNotMatch(html,/main-topic-arrow/)
  assert.doesNotMatch(html,/22 companies/)
 })
 

@@ -114,7 +114,7 @@ export function enhanceControls(root){
   input.addEventListener('input',()=>{clear.hidden=!input.value})
   clear.onclick=()=>{
    input.value=''
-   input.focus()
+   input.focus({preventScroll:true})
    input.dispatchEvent(new Event('input',{bubbles:true}))
   }
  })

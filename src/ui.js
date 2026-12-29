@@ -6,6 +6,7 @@ export const escapeHtml=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':
 export const importanceLabels={high:'High',medium:'Medium',low:'Low',unknown:'No data'}
 export const noPriorityData='No priority data'
 
+const closeIcon='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13"/></svg>'
 const jiraPriorityStyles=new Set(['blocker','critical','major','minor'])
 
 export function priorityChip(name,count){
@@ -30,7 +31,7 @@ export function renderOptions(options,selected=''){
 }
 
 export function topicSearch(value=''){
- return `<div class="search-field"><svg class="topic-search-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg><input class="control" type="search" id="topic-search" placeholder="Search topics and tickets" aria-label="Search topics and tickets" value="${escapeHtml(value)}"><button type="button" class="search-clear" aria-label="Clear search"${value?'':' hidden'}>×</button></div>`
+ return `<div class="search-field"><svg class="topic-search-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg><input class="control" type="search" id="topic-search" placeholder="Search topics and tickets" aria-label="Search topics and tickets" value="${escapeHtml(value)}"><button type="button" class="search-clear" aria-label="Clear search"${value?'':' hidden'}>${closeIcon}</button></div>`
 }
 
 export function dropdown({id='',label,options,selected='',key='',controls=''}){
@@ -89,7 +90,7 @@ export function ticketDrawerContent(ticket,{query='',otherCount=0}={}){
  const name=ticket.contactName?.trim()??'',email=ticket.contactEmail?.trim()??''
  const contactEmail=email?(safeContactEmail(email)?`<a class="drawer-value drawer-contact-email" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`:`<div class="drawer-value">${escapeHtml(email)}</div>`):''
  return `<div class="drawer-header">
-  <div class="line"><span class="drawer-ticket-id">${escapeHtml(ticket.id)}</span><button type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <div class="line"><span class="drawer-ticket-id">${escapeHtml(ticket.id)}</span><button type="button" aria-label="Close">${closeIcon}</button></div>
   <h2 id="drawer-title">${escapeHtml(ticket.client)}</h2>
   <p class="drawer-ticket-meta"><time datetime="${escapeHtml(ticket.date)}">${formatDate(ticket.date)}</time><span>Status: ${escapeHtml(ticket.status.charAt(0).toUpperCase()+ticket.status.slice(1))}</span>${priority?priorityChip(priority):`<span>${noPriorityData}</span>`}</p>
  </div>
@@ -162,8 +163,7 @@ export function importantTopicsCard(groups){
   </div>
   ${first?`<button class="main-topic" type="button" data-main-topic="${escapeHtml(first.topic)}">
    <span class="main-topic-content">
-    <span class="main-topic-title"><strong>${escapeHtml(topicLabel(first.topic))}</strong>
- <svg class="main-topic-arrow" aria-hidden="true" width="5" height="10" viewBox="0 0 5 10" fill="none"><path d="M0 0 5 5 0 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="main-topic-title"><strong>${escapeHtml(topicLabel(first.topic))}</strong></span>
     <span class="main-topic-meta">
      ${blockers?priorityChip('Blocker',blockers):''}
      <span>${quantity(first.count,{one:'ticket',other:'tickets'})}</span>

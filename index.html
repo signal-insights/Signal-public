@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-theme-switch="disabled">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal — Open ticket analytics</title>
 <script>
 try {
- if (localStorage.getItem('signal-theme') === 'light') document.documentElement.dataset.theme = 'light'
+ if (document.documentElement.dataset.themeSwitch === 'enabled' && localStorage.getItem('signal-theme') === 'light') document.documentElement.dataset.theme = 'light'
 } catch {}
 </script>
 <link rel="stylesheet" href="/src/style.css">

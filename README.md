@@ -1,6 +1,10 @@
 # Signal
 
-A portfolio demo of open Jira ticket analytics. The export, company names, and contacts are synthetic demo data. The interface supports topic search, filters, ticket details, and light/dark themes. Supabase provides demo sign-in; analytics data is static and publicly downloadable, not secured by the sign-in screen.
+A portfolio demo of open Jira ticket analytics. The export, company names, and contacts are synthetic demo data. The interface supports topic search, filters, and ticket details. The current demo is temporarily dark-only. Light theme styles and the reversible theme switch are preserved for a future release; any previous light preference is ignored while the switch is disabled. Supabase provides demo sign-in; analytics data is static and publicly downloadable, not secured by the sign-in screen.
+
+[Open the published demo](https://signal-insights.github.io/Signal-public/).
+
+The ticket panel opens alongside the table at viewport widths of 651 px and above; at 650 px and below it uses a modal. The close button keeps a 40×40 px hit area with a 16×16 px icon, and dropdown options have a 4 px radius.
 
 ## Local development
 
@@ -19,10 +23,12 @@ All variables beginning with `VITE_` are included in browser code as public valu
 - `pnpm test:smoke` checks the resulting build.
 - `pnpm exec playwright install chromium` installs the browser.
 - `pnpm test:e2e` runs isolated browser tests with simulated authentication.
+- `pnpm test:live` checks the deployed app with real demo authentication; provide the published HTTPS Pages URL as `E2E_BASE_URL` and the dedicated demo account through `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` (never commit these values).
+- `pnpm audit` checks dependencies; `pnpm audit --prod` checks production dependencies.
 - `pnpm preview` opens the production build locally.
 
 ## GitHub Pages
 
-In the repository settings, choose GitHub Actions as the Pages source. Add the public values in Settings → Secrets and variables → Actions → Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_EMAIL`, and `VITE_DEMO_PASSWORD`. The workflow runs on main or can be run manually from main, verifies the build and browser scenarios, and deploys only `dist/`.
+In the repository settings, choose GitHub Actions as the Pages source. Add the public values in Settings → Secrets and variables → Actions → Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_EMAIL`, and `VITE_DEMO_PASSWORD`. The workflow runs on main or can be run manually from main, verifies the build and browser scenarios, and deploys only `dist/`. On successful deployment, a separate browser test checks the actual published URL using repository Actions Secrets `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD`. It validates sign-in, dashboard metrics, topic search, expanded tickets, the ticket card and sign-out.
 
 The public demo credentials are deliberately visible to visitors. Do not enter credentials for a real account.

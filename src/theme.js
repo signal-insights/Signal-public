@@ -22,6 +22,8 @@ export function toggleTheme(root,button,storage){
 }
 
 export function initializeTheme(root,button,storage){
- applyTheme(readTheme(storage),root,button)
- button.addEventListener('click',()=>toggleTheme(root,button,storage))
+ const enabled=root.dataset.themeSwitch==='enabled'
+ button.hidden=!enabled
+ applyTheme(enabled?readTheme(storage):'dark',root,button)
+ if(enabled)button.addEventListener('click',()=>toggleTheme(root,button,storage))
 }

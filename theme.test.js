@@ -13,7 +13,7 @@ function storage(initial){
  }
 }
 function controls(){
- const root={dataset:{}},listeners={},attributes={}
+ const root={dataset:{themeSwitch:'enabled'}},listeners={},attributes={}
  const button={
   setAttribute(name,value){attributes[name]=value},
   addEventListener(name,fn){listeners[name]=fn},
@@ -51,21 +51,37 @@ test('theme can still switch when persistence is blocked',()=>{
  assert.equal(root.dataset.theme,'light')
  assert.equal(attributes['aria-pressed'],'false')
 })
-test('initial HTML chooses persisted theme before stylesheet and exposes both decorative icons',()=>{
+test('disabled theme switch forces dark without deleting the saved preference; re-enable restores it',()=>{
+ const prefs=storage('light'),disabled=controls()
+ disabled.root.dataset.themeSwitch='disabled'
+ initializeTheme(disabled.root,disabled.button,prefs)
+ assert.equal(disabled.root.dataset.theme,'dark')
+ assert.equal(disabled.button.hidden,true)
+ assert.equal(disabled.listeners.click,undefined)
+ assert.equal(prefs.getItem('signal-theme'),'light')
+ const enabled=controls()
+ initializeTheme(enabled.root,enabled.button,prefs)
+ assert.equal(enabled.root.dataset.theme,'light')
+ assert.equal(enabled.button.hidden,false)
+})
+test('initial HTML forces dark before stylesheet when switch disabled and retains decorative icons',()=>{
  const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8')
- assert.match(html,/<html lang="en" data-theme="dark">/)
+ assert.match(html,/<html lang="en" data-theme="dark" data-theme-switch="disabled">/)
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1]
  assert.ok(html.indexOf('<script>')<html.indexOf('rel="stylesheet"'))
  for(const pref of ['light','dark',null]){
-  const document={documentElement:{dataset:{theme:'dark'}}}
+  const document={documentElement:{dataset:{theme:'dark',themeSwitch:'disabled'}}}
+  vm.runInNewContext(script,{document,localStorage:storage(pref)})
+  assert.equal(document.documentElement.dataset.theme,'dark')
+  document.documentElement.dataset.themeSwitch='enabled'
   vm.runInNewContext(script,{document,localStorage:storage(pref)})
   assert.equal(document.documentElement.dataset.theme,pref==='light'?'light':'dark')
  }
- const document={documentElement:{dataset:{theme:'dark'}}}
+ const document={documentElement:{dataset:{theme:'dark',themeSwitch:'disabled'}}}
  vm.runInNewContext(script,{document,localStorage:{getItem(){throw Error('Storage disabled')}}})
  assert.equal(document.documentElement.dataset.theme,'dark')
  const header=pageHeader()
- assert.match(header,/<button type="button" id="theme-toggle" aria-label="Dark theme" aria-pressed="true"/)
+ assert.match(header,/<button type="button" id="theme-toggle" hidden aria-label="Dark theme" aria-pressed="true"/)
  assert.match(header,/<svg class="theme-sun"[^>]+aria-hidden="true" focusable="false"/)
  assert.match(header,/<svg class="theme-moon"[^>]+aria-hidden="true" focusable="false"/)
 })

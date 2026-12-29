@@ -367,6 +367,7 @@ dialog{background:var(--surface);margin:0 0 0 auto;height:100dvh;max-height:100%
 dialog::backdrop{background:#19191955}
 body:has(dialog[open]){overflow:hidden}
 .drawer-header button{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--semantic-palette-background-page);font-size:var(--section-size);line-height:1}
+.drawer-header button svg{width:16px;height:16px;pointer-events:none}
 .drawer-header button:hover{background:var(--selected)}
 dialog p,.ticket-panel p{margin:var(--space-12) 0 var(--space-20)}
 .drawer-header{border-bottom:1px solid var(--semantic-palette-border-subtle);padding-bottom:var(--space-16);}
@@ -493,7 +494,7 @@ h3{font-size:var(--body-size);color:var(--muted);margin:var(--space-24) 0 var(--
 .dropdown-trigger[aria-expanded=true] .dropdown-chevron{transform:rotate(180deg)}
 .dropdown-trigger:focus-visible,.control:focus-visible{border-color:var(--focus);outline:none;box-shadow:none}
 .dropdown-menu{position:absolute;z-index:10;inset-inline:0;top:calc(100% + var(--space-4));width:max-content;min-width:100%;max-width:min(420px,90vw);max-height:264px;overflow:auto;padding:var(--space-4);background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px #19191912;font:var(--text-controls-weight) var(--control-size)/var(--control-line-height) Inter,system-ui,sans-serif;letter-spacing:var(--text-controls-tracking)}
-.dropdown-option{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:32px;padding:var(--space-8);border-radius:8px;color:var(--accent);cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.dropdown-option{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);min-height:32px;padding:var(--space-8);border-radius:4px;color:var(--accent);cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 .dropdown-option.is-active,.dropdown-option:hover{background:var(--canvas)}
 .dropdown-option:active{background:var(--line)}
 .dropdown-check{width:16px;text-align:center;visibility:hidden}
@@ -513,6 +514,7 @@ h3{font-size:var(--body-size);color:var(--muted);margin:var(--space-24) 0 var(--
 
 
 #theme-toggle{margin-inline-start:auto;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:8px;color:var(--muted);background:var(--semantic-palette-background-subtle)}
+@media(min-width:851px){#theme-toggle[hidden]+#account-controls{margin-inline-start:auto}}
 #theme-toggle:hover{background:var(--semantic-palette-background-control-hover);color:var(--accent)}
 #theme-toggle svg{width:18px;height:18px;pointer-events:none}
 #theme-toggle .theme-sun{display:none}

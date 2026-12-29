@@ -1,0 +1,21 @@
+{
+  "name": "support-feedback-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/fast-tests.mjs && vite",
+    "build": "node scripts/fast-tests.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/fast-tests.mjs",
+    "tokens": "node scripts/sync-tokens.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "7.2.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

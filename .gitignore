@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.documentation-index.json
+
+storybook-static/
+
+# Dependency cache
+.pnpm-store/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Local browser test reports
+test-results/
+playwright-report/

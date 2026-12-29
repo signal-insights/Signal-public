@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal — Open ticket analytics</title>
+<script>
+try {
+ if (localStorage.getItem('signal-theme') === 'light') document.documentElement.dataset.theme = 'light'
+} catch {}
+</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="page-header"></div>
+<main class="wrap">
+<section class="auth-panel" id="auth-panel" aria-labelledby="auth-heading">
+ <h1 id="auth-heading">Sign in to Signal</h1>
+ <p id="auth-instructions">Sign in with the credentials provided.</p>
+ <form id="auth-form" hidden>
+  <label for="auth-email">Email</label>
+  <input id="auth-email" name="email" type="email" autocomplete="username" required>
+  <label for="auth-password">Password</label>
+  <div class="password-field">
+   <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+   <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" title="Show password">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18" hidden/></svg>
+   </button>
+  </div>
+  <button type="submit" id="sign-in" disabled>Sign in</button>
+ </form>
+ <p id="auth-status" role="status">Checking sign-in…</p>
+ <aside class="auth-demo" id="auth-demo" hidden aria-label="Demo access">
+  <strong>Demo access</strong>
+  <p>Email: <code id="demo-email"></code></p>
+  <p>Password: <code id="demo-password"></code></p>
+ </aside>
+</section>
+<div id="dashboard-load" hidden>
+ <p id="dashboard-status" role="status">Loading tickets…</p>
+ <button id="dashboard-retry" type="button" hidden>Retry loading</button>
+</div>
+<section id="dashboard" hidden></section>
+</main>
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>

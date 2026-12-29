@@ -224,3 +224,56 @@ test('high-importance topic uses ordinary text and the full row remains keyboard
  await expect(page.locator('.topic-row.active .topic-toggle')).toContainText(name)
  await expect(page.locator('#tickets-heading')).toBeFocused()
 })
+
+
+test.describe('mobile login',()=>{
+ test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ test('password masking never depends on Inter loading and the eye preserves the value',async({page})=>{
+  let blockedFonts=0
+  await page.route('**/fonts/inter-variable.ttf',route=>{
+   blockedFonts++
+   return route.abort()
+  })
+  await page.reload({waitUntil:'domcontentloaded'})
+  const password=page.locator('#auth-password')
+  const eye=page.locator('#toggle-password')
+  await expect(password).toBeVisible()
+  expect(blockedFonts).toBeGreaterThan(0)
+  await expect(password).toHaveAttribute('type','password')
+  await expect(password).toHaveCSS('font-family',/system-ui/)
+  expect(await password.evaluate(el=>getComputedStyle(el).fontFamily.includes('Inter'))).toBe(false)
+  expect(await password.evaluate((el,expected)=>el.value===expected,demoPassword)).toBe(true)
+  await expect(eye).toHaveAttribute('aria-label','Show password')
+  await expect(eye).toHaveAttribute('aria-pressed','false')
+  await eye.tap()
+  await expect(password).toHaveAttribute('type','text')
+  await expect(password).toHaveCSS('font-family',/Inter/)
+  await expect(eye).toHaveAttribute('aria-label','Hide password')
+  expect(await password.evaluate((el,expected)=>el.value===expected,demoPassword)).toBe(true)
+  await eye.tap()
+  await expect(password).toHaveAttribute('type','password')
+  await expect(password).toHaveCSS('font-family',/system-ui/)
+  await expect(eye).toHaveAttribute('aria-pressed','false')
+  expect(await password.evaluate((el,expected)=>el.value===expected,demoPassword)).toBe(true)
+  // Cold reload with the webfont request held in flight, then released.
+  await page.unroute('**/fonts/inter-variable.ttf')
+  let releaseFont,requested=false
+  const gate=new Promise(resolve=>{releaseFont=resolve})
+  await page.route('**/fonts/inter-variable.ttf',async route=>{
+   requested=true
+   await gate
+   await route.continue()
+  })
+  try{
+   await page.reload({waitUntil:'domcontentloaded'})
+   await expect(password).toBeVisible()
+   await expect.poll(()=>requested).toBe(true)
+   await expect(password).toHaveAttribute('type','password')
+   await expect(password).toHaveCSS('font-family',/system-ui/)
+  }finally{releaseFont()}
+  await page.evaluate(()=>document.fonts.ready)
+  await expect(password).toHaveAttribute('type','password')
+  await expect(password).toHaveCSS('font-family',/system-ui/)
+  await login(page)
+ })
+})

@@ -481,6 +481,8 @@ h3{font-size:var(--body-size);color:var(--muted);margin:var(--space-24) 0 var(--
 
 .password-field{position:relative}
 .password-field input{padding-right:calc(34px + 2 * var(--space-4))}
+/* Native masking must not depend on a downloadable font during the first paint. */
+#auth-password[type="password"]{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
 #toggle-password{display:grid;place-items:center;position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:4px;color:var(--muted)}
 #toggle-password:hover{background:var(--semantic-palette-background-control-hover);color:var(--accent)}
 #toggle-password svg{display:block;pointer-events:none}

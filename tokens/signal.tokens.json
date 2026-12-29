@@ -217,18 +217,6 @@
         "hex": "#2B2D32"
       }
     },
-    "neutral-800": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.20392156862745098,
-          0.21176470588235294,
-          0.23529411764705882
-        ],
-        "alpha": 1,
-        "hex": "#34363C"
-      }
-    },
     "neutral-750": {
       "$value": {
         "colorSpace": "srgb",
@@ -265,18 +253,6 @@
         "hex": "#858891"
       }
     },
-    "neutral-450": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.5764705882352941,
-          0.596078431372549,
-          0.6392156862745098
-        ],
-        "alpha": 1,
-        "hex": "#9398A3"
-      }
-    },
     "neutral-350": {
       "$value": {
         "colorSpace": "srgb",
@@ -287,18 +263,6 @@
         ],
         "alpha": 1,
         "hex": "#A9ADB7"
-      }
-    },
-    "neutral-125": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.9019607843137255,
-          0.9058823529411765,
-          0.9215686274509803
-        ],
-        "alpha": 1,
-        "hex": "#E6E7EB"
       }
     },
     "neutral-20": {
@@ -951,9 +915,6 @@
     "jira-background": {
       "$value": "{palette.neutral-100}"
     },
-    "label-text": {
-      "$value": "{palette.neutral-950}"
-    },
     "jira-blocker-indicator": {
       "$value": "{palette.red-500}"
     },
@@ -995,7 +956,7 @@
         "$value": "{palette.neutral-500}"
       },
       "border-subtle": {
-        "$value": "{palette.neutral-800}"
+        "$value": "{palette.neutral-750}"
       },
       "text-primary": {
         "$value": "{palette.neutral-20}"
@@ -1052,10 +1013,7 @@
         "$value": "{palette.periwinkle-800}"
       },
       "jira-background": {
-        "$value": "{palette.neutral-800}"
-      },
-      "label-text": {
-        "$value": "{palette.neutral-125}"
+        "$value": "{palette.neutral-750}"
       },
       "jira-blocker-indicator": {
         "$value": "{palette.rose-400}"
@@ -1067,7 +1025,7 @@
         "$value": "{palette.blue-300}"
       },
       "jira-minor-indicator": {
-        "$value": "{palette.neutral-450}"
+        "$value": "{palette.neutral-500}"
       },
       "high-text": {
         "$value": "{palette.rose-100}"

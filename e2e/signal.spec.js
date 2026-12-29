@@ -297,6 +297,10 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
  for(const m of modes){
   // Exercise the preserved light styles in a test only; the user-facing switch stays disabled.
   await setMode(m.name)
+  const expectedText=m.name==='dark'?'rgb(243, 244, 246)':'rgb(25, 25, 25)'
+  const expectedMinor=m.name==='dark'?'rgb(133, 136, 145)':'rgb(153, 153, 153)'
+  await expect(page.locator('.jira-priority--minor').first()).toHaveCSS('color',expectedText)
+  await expect(page.locator('.jira-priority--minor .jira-priority-dot').first()).toHaveCSS('background-color',expectedMinor)
   const filter=page.locator('.topic-filters .dropdown-trigger')
   await filter.hover()
   await expect(filter).toHaveCSS('background-color',m.hover)
@@ -310,10 +314,16 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   await page.keyboard.press('Escape')
   await page.locator('#info').click()
   await expect(page.locator('#method')).toHaveCSS('box-shadow',m.shadow+' '+m.popover)
+  await expect(page.locator('#method')).toHaveCSS('border-top-color',m.hover)
   await page.keyboard.press('Escape')
   await page.locator('#topic-search').fill('Email integration')
   const topic=page.locator('.topic-toggle')
   const topicIcon=topic.locator('.topic-chevron')
+  const fallback=await page.evaluate(()=>{
+   const chip=document.createElement('span');chip.className='jira-priority jira-priority--other';document.body.append(chip)
+   try{const style=getComputedStyle(chip);return [style.backgroundColor,style.color]}finally{chip.remove()}
+  })
+  expect(fallback).toEqual([m.hover,expectedText])
   const direction=()=>topicIcon.evaluate(el=>{
    const style=getComputedStyle(el)
    const svg=decodeURIComponent(style.backgroundImage).match(/<svg\b[\s\S]*<\/svg>/)?.[0]
@@ -329,6 +339,9 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   await topic.click()
   await expect(topic).toHaveAttribute('aria-expanded','true')
   await expect.poll(direction).toBe('down')
+  await expect(page.locator('.topic-row th')).toHaveCSS('border-bottom-color',m.hover)
+  await expect(page.locator('.topic-ticket-header')).toHaveCSS('border-bottom-color',m.hover)
+  await expect(page.locator('.topic-ticket-list li').nth(1)).toHaveCSS('border-top-color',m.hover)
   await chevron(page.locator('.topic-ticket').first(),'::after')
   const next=page.locator('nav button:not(:disabled)').first()
   await next.hover()
@@ -337,6 +350,7 @@ test('consolidated hover, shadow and chevron roles render in both themes',async(
   const close=page.locator('#ticket-panel').getByRole('button',{name:'Close',exact:true})
   await close.hover()
   await expect(close).toHaveCSS('background-color',m.hover)
+  await expect(page.locator('#ticket-panel .drawer-header')).toHaveCSS('border-bottom-color',m.hover)
   await expect.poll(direction).toBe('down')
   await page.setViewportSize({width:800,height:1000})
   await expect.poll(direction).toBe('down')

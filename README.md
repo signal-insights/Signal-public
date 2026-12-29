@@ -20,16 +20,16 @@ All variables beginning with `VITE_` are included in browser code as public valu
 
 ## Design tokens
 
-One shared palette contains 45 unique RGBA values. Both themes resolve the same 32 semantic roles to that palette, including interaction colors, translucent overlays and shadows. Generated CSS is checked by tests. The light theme uses #606060 for secondary text and retains its original #999999 focus color by design choice. The light focus color has less than 3:1 contrast on pale surfaces; full WCAG compliance is not claimed. The dark control-hover color is #373A42 after consolidating control and utility hovers; other dark colors remain unchanged.
+One shared palette contains 42 unique RGBA values. Both themes resolve the same 31 semantic roles (22 distinct values in Light, 26 in Dark) to that palette, including interaction colors, translucent overlays and shadows. Generated CSS is checked by tests. The light theme uses #606060 for secondary text and retains its original #999999 focus color by design choice. The light focus color has less than 3:1 contrast on pale surfaces; full WCAG compliance is not claimed. Dark control hover, subtle dividers and the unknown Jira badge fallback use #373A42. Jira badge text uses the shared `text-primary` role (#F3F4F6 in Dark, #191919 in Light); the Dark Minor dot uses #858891 (3.89:1 contrast on its regular badge background #2B2D32). Other colors remain unchanged.
 
-All 45 base values map to at least one runtime role across the two themes; unused base values were removed after review. No separate success state is implemented. All 32 semantic roles have consumers in component styles or the generator.
+All 42 base values map to at least one runtime role across the two themes; unused base values were removed after review. No separate success state is implemented. All 31 semantic roles have consumers in component styles or the generator.
 
 - `background-surface`: panels, widgets, header, menus and dialogs; `background-subtle`: table headers/details, normal fields, known Jira badges and row hover.
 - `border-default`: menu boundary, stronger separators and pressed menu option; `border-subtle`: table/list dividers; `border-interactive`: keyboard focus only, with `focus-halo` as a separate translucent outer ring.
 - `accent-highlight` and `logo-foreground`: brand logo background and SVG stroke; `search-highlight-background` and `search-highlight-foreground`: matched ticket text, not the brand accent.
 - `background-soft-hover`: dropdown option hover/active and Reset ticket filter hover; `background-control-hover`: control, pagination and Close hover; `background-action-hover`: Sign in hover.
 - `text-secondary`: also the generated stroke for topic, ticket and select chevrons. `overlay-scrim` targets the mobile modal backdrop; `shadow-popover` is the shared shadow color for help popovers and dropdown menus with their respective shadow geometry.
-- `jira-background`: fallback for an unknown/other Jira priority only; known Jira chips use `background-subtle` (white surface on selected/expanded items in Light). `label-text` is Jira badge text; High/Medium/Low topic importance use separate foreground/background roles. Jira dots convey priorities, not generic success/warning/error states.
+- `jira-background`: fallback for an unknown/other Jira priority only; known Jira chips use `background-subtle` (white surface on selected/expanded items in Light). `text-primary` is also Jira badge text; High/Medium/Low topic importance use separate foreground/background roles. Jira dots convey priorities, not generic success/warning/error states.
 
 ## Checks and production build
 

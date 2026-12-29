@@ -24,7 +24,6 @@
  --semantic-labels-medium-background:#E4E9A5;
  --semantic-labels-low-background:#C5D5F3;
  --semantic-labels-jira-background:#EAEAEA;
- --semantic-labels-label-text:#191919;
  --semantic-labels-jira-blocker-indicator:#C95288;
  --semantic-labels-jira-critical-indicator:#C68A00;
  --semantic-labels-jira-major-indicator:#6995D6;
@@ -81,7 +80,7 @@
  --semantic-palette-background-subtle:#2B2D32;
  --semantic-palette-border-default:#41434A;
  --semantic-palette-border-interactive:#858891;
- --semantic-palette-border-subtle:#34363C;
+ --semantic-palette-border-subtle:#373A42;
  --semantic-palette-text-primary:#F3F4F6;
  --semantic-palette-text-secondary:#A9ADB7;
  --semantic-palette-error-foreground:#FF9B91;
@@ -99,12 +98,11 @@
  --semantic-labels-high-background:#583344;
  --semantic-labels-medium-background:#41482A;
  --semantic-labels-low-background:#34445E;
- --semantic-labels-jira-background:#34363C;
- --semantic-labels-label-text:#E6E7EB;
+ --semantic-labels-jira-background:#373A42;
  --semantic-labels-jira-blocker-indicator:#E777A8;
  --semantic-labels-jira-critical-indicator:#F5C45A;
  --semantic-labels-jira-major-indicator:#89B3F5;
- --semantic-labels-jira-minor-indicator:#9398A3;
+ --semantic-labels-jira-minor-indicator:#858891;
  --semantic-labels-high-text:#F1B8C9;
  --semantic-labels-medium-text:#E4E9A5;
  --semantic-labels-low-text:#C5D5F3;

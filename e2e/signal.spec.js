@@ -277,3 +277,79 @@ test.describe('mobile login',()=>{
   await login(page)
  })
 })
+
+test('consolidated hover, shadow and chevron roles render in both themes',async({page})=>{
+ const modes=[
+  {name:'light',hover:'rgb(234, 234, 234)',stroke:'#606060',shadow:'rgba(25, 25, 25, 0.1)',menu:'0px 4px 14px 0px',popover:'0px 8px 24px 0px'},
+  {name:'dark',hover:'rgb(55, 58, 66)',stroke:'#A9ADB7',shadow:'rgba(0, 0, 0, 0.4)',menu:'0px 12px 30px 0px',popover:'0px 12px 30px 0px'}
+ ]
+ const setMode=mode=>page.evaluate(value=>document.documentElement.dataset.theme=value,mode)
+ for(const m of modes){
+  await setMode(m.name)
+  const email=page.locator('#auth-email')
+  await email.hover()
+  await expect(email).toHaveCSS('background-color',m.hover)
+  const eye=page.locator('#toggle-password')
+  await eye.hover()
+  await expect(eye).toHaveCSS('background-color',m.hover)
+ }
+ await login(page)
+ for(const m of modes){
+  // Exercise the preserved light styles in a test only; the user-facing switch stays disabled.
+  await setMode(m.name)
+  const filter=page.locator('.topic-filters .dropdown-trigger')
+  await filter.hover()
+  await expect(filter).toHaveCSS('background-color',m.hover)
+  const chevron=async(locator,pseudo=null)=>{
+   const image=await locator.evaluate((el,pseudo)=>decodeURIComponent(getComputedStyle(el,pseudo).backgroundImage),pseudo)
+   expect(image.toUpperCase()).toContain(m.stroke)
+  }
+  await chevron(filter.locator('.dropdown-chevron'))
+  await filter.click()
+  await expect(page.locator('.dropdown-menu:not([hidden])')).toHaveCSS('box-shadow',m.shadow+' '+m.menu)
+  await page.keyboard.press('Escape')
+  await page.locator('#info').click()
+  await expect(page.locator('#method')).toHaveCSS('box-shadow',m.shadow+' '+m.popover)
+  await page.keyboard.press('Escape')
+  await page.locator('#topic-search').fill('Email integration')
+  const topic=page.locator('.topic-toggle')
+  const topicIcon=topic.locator('.topic-chevron')
+  const direction=()=>topicIcon.evaluate(el=>{
+   const style=getComputedStyle(el)
+   const svg=decodeURIComponent(style.backgroundImage).match(/<svg\b[\s\S]*<\/svg>/)?.[0]
+   const path=new DOMParser().parseFromString(svg,'image/svg+xml').querySelector('path')
+   const length=path.getTotalLength()
+   const first=path.getPointAtLength(0), tip=path.getPointAtLength(length/2), last=path.getPointAtLength(length)
+   const matrix=new DOMMatrixReadOnly(style.transform==='none'?undefined:style.transform)
+   const vector=new DOMPoint(tip.x-(first.x+last.x)/2,tip.y-(first.y+last.y)/2).matrixTransform(matrix)
+   return Math.abs(vector.x)>Math.abs(vector.y)?(vector.x>0?'right':'left'):(vector.y>0?'down':'up')
+  })
+  await chevron(topicIcon)
+  await expect.poll(direction).toBe('right')
+  await topic.click()
+  await expect(topic).toHaveAttribute('aria-expanded','true')
+  await expect.poll(direction).toBe('down')
+  await chevron(page.locator('.topic-ticket').first(),'::after')
+  const next=page.locator('nav button:not(:disabled)').first()
+  await next.hover()
+  await expect(next).toHaveCSS('background-color',m.hover)
+  await page.locator('[data-ticket-id="CRM-0496"]').click()
+  const close=page.locator('#ticket-panel').getByRole('button',{name:'Close',exact:true})
+  await close.hover()
+  await expect(close).toHaveCSS('background-color',m.hover)
+  await expect.poll(direction).toBe('down')
+  await page.setViewportSize({width:800,height:1000})
+  await expect.poll(direction).toBe('down')
+  await page.setViewportSize({width:375,height:844})
+  const modalClose=page.locator('#drawer').getByRole('button',{name:'Close',exact:true})
+  await modalClose.hover()
+  await expect(modalClose).toHaveCSS('background-color',m.hover)
+  await modalClose.click()
+  await page.setViewportSize({width:800,height:1000})
+  await topic.click()
+  await expect(topic).toHaveAttribute('aria-expanded','false')
+  await expect.poll(direction).toBe('right')
+  await page.setViewportSize({width:1440,height:1000})
+  await page.locator('#topic-search').fill('')
+ }
+})

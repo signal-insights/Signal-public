@@ -18,19 +18,34 @@ Requires Node.js 24 and pnpm 11.
 
 All variables beginning with `VITE_` are included in browser code as public values. Never use a Supabase secret or service-role key, real user password, or sensitive account. Keep local environment files out of Git.
 
+## Design tokens
+
+One shared palette contains 45 unique RGBA values. Both themes resolve the same 32 semantic roles to that palette, including interaction colors, translucent overlays and shadows. Generated CSS is checked by tests. The light theme uses #606060 for secondary text and retains its original #999999 focus color by design choice. The light focus color has less than 3:1 contrast on pale surfaces; full WCAG compliance is not claimed. The dark control-hover color is #373A42 after consolidating control and utility hovers; other dark colors remain unchanged.
+
+All 45 base values map to at least one runtime role across the two themes; unused base values were removed after review. No separate success state is implemented. All 32 semantic roles have consumers in component styles or the generator.
+
+- `background-surface`: panels, widgets, header, menus and dialogs; `background-subtle`: table headers/details, normal fields, known Jira badges and row hover.
+- `border-default`: menu boundary, stronger separators and pressed menu option; `border-subtle`: table/list dividers; `border-interactive`: keyboard focus only, with `focus-halo` as a separate translucent outer ring.
+- `accent-highlight` and `logo-foreground`: brand logo background and SVG stroke; `search-highlight-background` and `search-highlight-foreground`: matched ticket text, not the brand accent.
+- `background-soft-hover`: dropdown option hover/active and Reset ticket filter hover; `background-control-hover`: control, pagination and Close hover; `background-action-hover`: Sign in hover.
+- `text-secondary`: also the generated stroke for topic, ticket and select chevrons. `overlay-scrim` targets the mobile modal backdrop; `shadow-popover` is the shared shadow color for help popovers and dropdown menus with their respective shadow geometry.
+- `jira-background`: fallback for an unknown/other Jira priority only; known Jira chips use `background-subtle` (white surface on selected/expanded items in Light). `label-text` is Jira badge text; High/Medium/Low topic importance use separate foreground/background roles. Jira dots convey priorities, not generic success/warning/error states.
+
 ## Checks and production build
 
-- `pnpm test` runs 44 fast automated checks and verifies generated design tokens.
+- `pnpm test` runs 48 fast automated checks and verifies generated design tokens.
 - `pnpm build` runs the fast checks and creates `dist/`.
 - `pnpm test:smoke` runs 5 checks of the resulting build.
 - `pnpm exec playwright install chromium` installs the browser.
-- `pnpm test:e2e` runs 8 isolated browser tests with simulated authentication.
+- `pnpm test:e2e` runs 9 isolated browser tests with simulated authentication.
 - `pnpm test:live` checks the deployed app with real demo authentication; provide the published HTTPS Pages URL as `E2E_BASE_URL` and the dedicated demo account through `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` (never commit these values).
 - `pnpm audit` checks dependencies; `pnpm audit --prod` checks production dependencies.
 - `pnpm preview` opens the production build locally.
+- `pnpm storybook` opens the local component catalog; `pnpm build-storybook` builds it into `dist/storybook/` after the app build.
+- `pnpm test:storybook` verifies the built catalog, interactive examples and local font loading at the deployment subpath.
 
 ## GitHub Pages
 
-In the repository settings, choose GitHub Actions as the Pages source. Add the public values in Settings → Secrets and variables → Actions → Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_EMAIL`, and `VITE_DEMO_PASSWORD`. The workflow runs on main or can be run manually from main, verifies the build and browser scenarios, and deploys only `dist/`. On successful deployment, a separate browser test checks the actual published URL using repository Actions Secrets `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD`. It validates sign-in, dashboard metrics, topic search, expanded tickets, the ticket card and sign-out.
+In the repository settings, choose GitHub Actions as the Pages source. Add the public values in Settings → Secrets and variables → Actions → Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_EMAIL`, and `VITE_DEMO_PASSWORD`. The workflow runs on main or can be run manually from main, verifies the build and browser scenarios, builds and checks the sanitized static component catalog, and deploys only `dist/`. The catalog uses synthetic examples, no sign-in configuration or app dataset; once deployed, it is served at `/storybook/` under the app URL. On successful deployment, a separate browser test checks the actual published URL using repository Actions Secrets `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD`. It validates sign-in, dashboard metrics, topic search, expanded tickets, the ticket card and sign-out.
 
 The public demo credentials are deliberately visible to visitors. Do not enter credentials for a real account.

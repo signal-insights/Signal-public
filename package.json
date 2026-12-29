@@ -10,10 +10,15 @@
     "tokens": "node scripts/sync-tokens.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "test:e2e": "node scripts/run-e2e.mjs",
-    "test:live": "playwright test --config playwright.live.config.js"
+    "test:live": "playwright test --config playwright.live.config.js",
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open --disable-telemetry",
+    "build-storybook": "storybook build --output-dir dist/storybook --disable-telemetry",
+    "test:storybook": "node scripts/storybook-smoke.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "@storybook/html-vite": "10.6.11",
+    "storybook": "10.6.11",
     "vite": "7.3.8"
   },
   "dependencies": {

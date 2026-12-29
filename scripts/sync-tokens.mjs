@@ -13,6 +13,11 @@ function color(value){
  if(!v||!v.hex)throw new Error('Invalid color')
  return v.hex
 }
+const chevronTemplate=fs.readFileSync(new URL('src/chevron.svg',root),'utf8').trim()
+function chevronImage(theme){
+ const stroke=color(theme['semantic-palette']['text-secondary'].$value)
+ return `url("data:image/svg+xml,${encodeURIComponent(chevronTemplate.replace('currentColor',stroke))}")`
+}
 function dimension(value){
  const v=resolve(value)
  if(!v||typeof v.value!=='number')throw new Error('Invalid dimension')
@@ -25,6 +30,7 @@ for(const group of ['semantic-palette','semantic-labels']){
   lines.push(` --${group}-${name}:${color(token.$value)};`)
  }
 }
+lines.push(` --icon-chevron-image:${chevronImage(tokens)};`)
 for(const [name,token] of Object.entries(tokens.space)){
  if(name==='$type')continue
  lines.push(` --space-${name}:${dimension(token.$value)};`)
@@ -44,6 +50,7 @@ for(const group of ['semantic-palette','semantic-labels']){
   lines.push(` --${group}-${name}:${color(token.$value)};`)
  }
 }
+lines.push(` --icon-chevron-image:${chevronImage(tokens['dark-mode'])};`)
 lines.push('}','')
 const output=lines.join('\n')
 const path=fileURLToPath(new URL('src/design-tokens.css',root))

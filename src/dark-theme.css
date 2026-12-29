@@ -1,14 +1,7 @@
-/* Theme-specific local aliases and visual states. Shared palette tokens live in signal.tokens.json. */
+/* Dark color values live in the shared palette and semantic mode aliases. */
 :root[data-theme="dark"]{
  color-scheme:dark;
- --neutral-soft:#2B2D32;
- --selected:#373A42;
- --focus-halo:#B4C7F033;
- --action-hover:#D6D9E1;
- --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 5.75 8 10.25l4.5-4.5' stroke='%23A9ADB7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-:root[data-theme="dark"] header a svg{stroke:#fff}
-:root[data-theme="dark"] .dropdown-option.is-active,:root[data-theme="dark"] .dropdown-option:hover{background:#2B2D32}
-:root[data-theme="dark"] #method,:root[data-theme="dark"] .dropdown-menu{box-shadow:0 12px 30px #00000066}
-:root[data-theme="dark"] .ticket-preview mark,:root[data-theme="dark"] dialog article mark,:root[data-theme="dark"] .ticket-panel article mark{background:#5D4929;color:#FFE19B}
-:root[data-theme="dark"] dialog::backdrop{background:#0009}
+/* Maintain the existing dark elevation geometry, with role-specific shadow colors. */
+:root[data-theme="dark"] #method{box-shadow:0 12px 30px var(--semantic-palette-shadow-popover)}
+:root[data-theme="dark"] .dropdown-menu{box-shadow:0 12px 30px var(--semantic-palette-shadow-popover)}

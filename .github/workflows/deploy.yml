@@ -57,6 +57,14 @@ jobs:
         env:
           SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: pnpm test:e2e
+      - name: Build sanitized component catalog
+        env:
+          SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: pnpm build-storybook
+      - name: Verify component catalog
+        env:
+          SIGNAL_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: pnpm test:storybook
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

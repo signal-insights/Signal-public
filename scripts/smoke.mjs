@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {preview} from 'vite'
 import {basePath} from './base-path.mjs'
+import {parseTicketsCsv} from '../src/csv.js'
 
 assert.ok(existsSync('dist/index.html'),'Run pnpm build before the smoke test')
 assert.equal(existsSync('dist/tickets.json'),false,'Archived JSON must not be in the public build')
@@ -30,6 +31,9 @@ try{
  console.log('PASS production CSS')
  const csv=await get(basePath+'tickets.csv','text/csv')
  assert.match(csv,/^id,created,company,/)
+ const records=parseTicketsCsv(csv)
+ assert.equal(records.length,261,'Prepared demo contains 261 existing open tickets')
+ assert.ok(records.every(record=>record.status==='open'),'No closed or resolved records in the built demo export')
  console.log('PASS production CSV')
  const metadata=JSON.parse(await get(basePath+'metadata.json','application/json'))
  assert.match(metadata.coverageStart,/^\d{4}-\d{2}-\d{2}$/)

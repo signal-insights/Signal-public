@@ -8,10 +8,11 @@ const demo=parseTicketsCsv(readFileSync(new URL('./public/tickets.csv',import.me
 const header='id,created,company,priority,status,text'
 
 test('demo CSV preserves coverage and priorities by topic',()=>{
- assert.equal(demo.length,500)
+ assert.equal(demo.length,261)
  assert.deepEqual(new Set(demo.map(r=>r.priority)),new Set(['Blocker','Critical','Major','Minor']))
- assert.equal(new Set(demo.map(r=>r.id)).size,500)
+ assert.equal(new Set(demo.map(r=>r.id)).size,261)
  assert.ok(demo.every(r=>r.companyId))
+ assert.ok(demo.every(r=>r.status==='open'),'The supplied export contains open tickets only')
  assert.equal(shift(demo[0].date,89),demo.at(-1).date)
  const {rows,groups}=analyze(demo,'2026-11-16','2026-12-15')
  assert.equal(rows.length,74)
@@ -278,7 +279,7 @@ test('highest known Jira priority wins even if some tickets lack a classificatio
 test('full synthetic export covers all three importance levels without changing volume',()=>{
  const {start,end}=analysisPeriod(JSON.parse(readFileSync(new URL('./public/metadata.json',import.meta.url),'utf8')))
  const {rows,groups,companies}=analyze(demo,start,end)
- assert.equal(demo.length,500)
+ assert.equal(demo.length,261)
  assert.equal(rows.length,261)
  assert.equal(companies,40)
  assert.equal(groups.length,13)

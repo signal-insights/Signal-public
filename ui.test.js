@@ -65,7 +65,7 @@ test('ticket card shows full escaped request, theme, contact and context without
  assert.doesNotMatch(html,/Keywords|<script>/)
  const mobile=ticketDrawerContent(ticket,{mobile:true})
  assert.doesNotMatch(mobile,/aria-label="Close"/)
- assert.match(mobile,/<button type="button" class="drawer-back">Back to tickets<\/button>/)
+ assert.match(mobile,/<button type="button" class="drawer-back"><svg class="drawer-back-icon" width="16" height="16"[^>]*aria-hidden="true" focusable="false"><path d="M13 8H3m0 0 4-4M3 8l4 4"\/><\/svg><span>Back to tickets<\/span><\/button>/)
  assert.match(mobile,/<div class="drawer-content">/)
  assert.doesNotMatch(html,/drawer-back|drawer-content/)
  assert.match(ticketRow(ticket,0),/data-ticket-id="CRM-0496"/)

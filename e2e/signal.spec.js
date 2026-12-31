@@ -419,6 +419,13 @@ test('mobile topic accordion preserves position and the bottom return action sta
  await expect(modal.getByRole('button',{name:'Close',exact:true})).toHaveCount(0)
  await expect(back).not.toBeFocused()
  await expect(back).toHaveCSS('height','40px')
+ const arrow=back.locator('.drawer-back-icon')
+ await expect(arrow).toHaveAttribute('aria-hidden','true')
+ await expect(arrow).toHaveAttribute('focusable','false')
+ await expect(arrow).toHaveCSS('width','16px')
+ await expect(arrow).toHaveCSS('height','16px')
+ await expect(back).toHaveCSS('gap','8px')
+ expect((await arrow.boundingBox()).x).toBeLessThan((await back.locator('span').boundingBox()).x)
  for(const width of [320,375,650]){
   await page.setViewportSize({width,height:480})
   const box=await back.boundingBox()

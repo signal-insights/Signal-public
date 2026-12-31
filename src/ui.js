@@ -7,6 +7,7 @@ export const importanceLabels={high:'High',medium:'Medium',low:'Low',unknown:'No
 export const noPriorityData='No priority data'
 
 const closeIcon='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13"/></svg>'
+const backIcon='<svg class="drawer-back-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg>'
 const jiraPriorityStyles=new Set(['blocker','critical','major','minor'])
 
 export function priorityChip(name,count){
@@ -107,7 +108,7 @@ export function ticketDrawerContent(ticket,{query='',otherCount=0,mobile=false}=
   </section>
  </div>
  <p>Other tickets in this topic — ${otherCount}</p>`
- return mobile?`<div class="drawer-content">${content}</div><div class="drawer-actions"><button type="button" class="drawer-back">Back to tickets</button></div>`:content
+ return mobile?`<div class="drawer-content">${content}</div><div class="drawer-actions"><button type="button" class="drawer-back">${backIcon}<span>Back to tickets</span></button></div>`:content
 }
 
 export function topicRow(group,{expanded=false,opening=false,detailsId,matchCount}){

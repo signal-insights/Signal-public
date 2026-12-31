@@ -388,7 +388,8 @@ body:has(dialog[open]){overflow:hidden}
 #drawer[open]{display:flex;flex-direction:column;overflow:hidden;padding:0}
 #drawer .drawer-content{flex:1;min-height:0;overflow-y:auto;padding:var(--space-20)}
 #drawer .drawer-actions{flex:none;padding:var(--space-12) var(--space-20) max(var(--space-20),env(safe-area-inset-bottom));border-top:1px solid var(--semantic-palette-border-subtle);background:var(--surface)}
-#drawer .drawer-back{display:flex;align-items:center;justify-content:center;width:100%;height:var(--space-40);border-radius:var(--radius-8);background:var(--semantic-palette-background-subtle);font-size:var(--text-controls-size);line-height:var(--text-controls-line-height);font-weight:var(--text-controls-weight);letter-spacing:var(--text-controls-tracking)}
+#drawer .drawer-back{display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:var(--space-40);border-radius:var(--radius-8);background:var(--semantic-palette-background-subtle);font-size:var(--text-controls-size);line-height:var(--text-controls-line-height);font-weight:var(--text-controls-weight);letter-spacing:var(--text-controls-tracking)}
+#drawer .drawer-back-icon{width:var(--space-16);height:var(--space-16);flex:none;pointer-events:none}
 #drawer .drawer-back:hover{background:var(--semantic-palette-background-control-hover)}
 dialog p,.ticket-panel p{margin:var(--space-12) 0 var(--space-20)}
 .drawer-header{border-bottom:1px solid var(--semantic-palette-border-subtle);padding-bottom:var(--space-16);}

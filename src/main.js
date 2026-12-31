@@ -290,6 +290,24 @@ desktopTicketView.addEventListener('change',()=>{
 const authPanel=$('#auth-panel'),authForm=$('#auth-form'),authStatus=$('#auth-status')
 const accountControls=$('#account-controls'),accountStatus=$('#account-status')
 const loginButton=$('#sign-in'),logoutButton=$('#sign-out')
+const profileButton=$('#account-profile'),profilePopover=$('#account-popover')
+const mobileHeader=matchMedia('(max-width:650px)')
+function showProfile(open){
+ const visible=Boolean(open&&mobileHeader.matches&&!accountControls.hidden)
+ profilePopover.hidden=!visible
+ profileButton.setAttribute('aria-expanded',String(visible))
+}
+profileButton.addEventListener('click',()=>showProfile(profilePopover.hidden))
+document.addEventListener('pointerdown',event=>{
+ if(!profilePopover.hidden&&!profileButton.contains(event.target)&&!profilePopover.contains(event.target))showProfile(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!profilePopover.hidden){
+  showProfile(false)
+  profileButton.focus({preventScroll:true})
+ }
+})
+mobileHeader.addEventListener('change',()=>showProfile(false))
 const emailInput=authForm.elements.namedItem('email'),passwordInput=authForm.elements.namedItem('password')
 
 const passwordToggle=$('#toggle-password')
@@ -361,7 +379,8 @@ function applySession(session){
  data=coverage=view=undefined
  accountStatus.textContent=''
  accountControls.hidden=!next
- $('#account-email').textContent=next?.email??''
+ showProfile(false)
+ $('#account-email').textContent=$('#account-popover-email').textContent=next?.email??''
  showPassword(false)
  passwordInput.value=next?'':demoPassword
  if(!next)emailInput.value=demoEmail
@@ -402,6 +421,7 @@ authForm.onsubmit=async event=>{
  }
 }
 logoutButton.onclick=async()=>{
+ showProfile(false)
  logoutButton.disabled=true
  accountStatus.textContent='Signing out…'
  try{

@@ -85,12 +85,12 @@ export function ticketMessage(message,query='',preview=false){
 // Accept ordinary addresses for mailto, never a URL, header parameters, or control characters.
 const safeContactEmail=email=>/^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}@(?!-)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/.test(email)
 
-export function ticketDrawerContent(ticket,{query='',otherCount=0}={}){
+export function ticketDrawerContent(ticket,{query='',otherCount=0,mobile=false}={}){
  const priority=ticketPriority(ticket)
  const name=ticket.contactName?.trim()??'',email=ticket.contactEmail?.trim()??''
  const contactEmail=email?(safeContactEmail(email)?`<a class="drawer-value drawer-contact-email" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`:`<div class="drawer-value">${escapeHtml(email)}</div>`):''
- return `<div class="drawer-header">
-  <div class="line"><span class="drawer-ticket-id">${escapeHtml(ticket.id)}</span><button type="button" aria-label="Close">${closeIcon}</button></div>
+ const content=`<div class="drawer-header">
+  <div class="line"><span class="drawer-ticket-id">${escapeHtml(ticket.id)}</span>${mobile?'':`<button type="button" aria-label="Close">${closeIcon}</button>`}</div>
   <h2 id="drawer-title">${escapeHtml(ticket.client)}</h2>
   <p class="drawer-ticket-meta"><time datetime="${escapeHtml(ticket.date)}">${formatDate(ticket.date)}</time><span>Status: ${escapeHtml(ticket.status.charAt(0).toUpperCase()+ticket.status.slice(1))}</span>${priority?priorityChip(priority):`<span>${noPriorityData}</span>`}</p>
  </div>
@@ -107,6 +107,7 @@ export function ticketDrawerContent(ticket,{query='',otherCount=0}={}){
   </section>
  </div>
  <p>Other tickets in this topic — ${otherCount}</p>`
+ return mobile?`<div class="drawer-content">${content}</div><div class="drawer-actions"><button type="button" class="drawer-back">Back to tickets</button></div>`:content
 }
 
 export function topicRow(group,{expanded=false,opening=false,detailsId,matchCount}){

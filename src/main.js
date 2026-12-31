@@ -18,7 +18,7 @@ const defaultTicketControls={company:'',priority:'',order:'newest'}
 const priorityFilterPrefix='priority:'
 let ticketControls={...defaultTicketControls}
 let topSort='label',topDescending=true
-let data,coverage,topic='',page=1,view,selectedTicket=null
+let data,coverage,topic='',page=1,view,selectedTicket=null,ticketReturnScroll=null
 const desktopTicketView=matchMedia('(min-width:651px)')
 const loadPanel=$('#dashboard-load'), loadStatus=$('#dashboard-status'), retry=$('#dashboard-retry')
 let supabase,currentUser=null,authReady=false,authEpoch=0
@@ -196,6 +196,7 @@ function render({opening=false}={}){
  }
  board.querySelectorAll('.topic-row').forEach(row=>row.onclick=event=>{
   const selected=row.querySelector('[data-topic]').dataset.topic
+  const previousTop=row.getBoundingClientRect().top
   setTopic(selected===topic?'':selected)
   const toggle=[...board.querySelectorAll('[data-topic]')].find(button=>button.dataset.topic===selected)
   // Re-rendering replaces the button; retain its focus without drawing a keyboard ring for a pointer click.
@@ -205,7 +206,11 @@ function render({opening=false}={}){
    toggle.addEventListener('keydown',clearPointerFocus,{once:true})
    toggle.addEventListener('blur',clearPointerFocus,{once:true})
   }
-  toggle.focus()
+  toggle.focus({preventScroll:true})
+  // The selected row may move when a different topic above it collapses. Keep the
+  // tapped row at its previous position rather than sending the user back up.
+  const newTop=toggle.closest('.topic-row').getBoundingClientRect().top
+  window.scrollBy({top:newTop-previousTop,left:0,behavior:'instant'})
  })
  const mainTopic=$('[data-main-topic]')
  if(mainTopic)mainTopic.onclick=()=>showImportant(mainTopic.dataset.mainTopic)
@@ -247,8 +252,8 @@ function ticketList(topicTickets,group,tickets,matchCount,pages,totalCount){
  ${matchCount?`<div class="topic-ticket-list-wrap">${ticketListHeader()}<ul class="topic-ticket-list">${tickets.map((r,index)=>ticketRow(r,index,searchQuery,r.id===selectedTicket?.id)).join('')}</ul></div>`:'<p class="ticket-empty">No matching tickets</p>'}
  ${pages>1?ticketPagination(page,pages):''}`
 }
-function selectedTicketContent(){
- return ticketDrawerContent(selectedTicket,{query:searchQuery,otherCount:view.rows.filter(t=>t.topic===selectedTicket.topic).length-1})
+function selectedTicketContent({mobile=false}={}){
+ return ticketDrawerContent(selectedTicket,{query:searchQuery,otherCount:view.rows.filter(t=>t.topic===selectedTicket.topic).length-1,mobile})
 }
 function syncTicketModal(){
  if(!selectedTicket||desktopTicketView.matches){
@@ -256,35 +261,42 @@ function syncTicketModal(){
   drawer.replaceChildren()
   return
  }
- drawer.innerHTML=selectedTicketContent()
- drawer.querySelector('button').onclick=()=>closeTicket()
+ drawer.innerHTML=selectedTicketContent({mobile:true})
+ drawer.querySelector('.drawer-back').onclick=()=>closeTicket()
+ // Focus the modal itself instead of automatically highlighting its close control.
  if(!drawer.open)drawer.showModal()
 }
-function focusTicketClose(){
- (desktopTicketView.matches?$('#ticket-panel'):drawer)?.querySelector('button')?.focus({preventScroll:true})
+function focusTicketPanel(){
+ if(desktopTicketView.matches)$('#ticket-panel')?.querySelector('button')?.focus({preventScroll:true})
+ else drawer.focus({preventScroll:true})
 }
 function openTicket(r){
  if(!currentUser||!r)return
+ ticketReturnScroll={x:window.scrollX,y:window.scrollY}
  selectedTicket=r
  render()
- focusTicketClose()
+ focusTicketPanel()
 }
 function closeTicket(){
  if(!selectedTicket)return
  const {id,topic:ticketTopic}=selectedTicket
+ const restoreScroll=drawer.open?ticketReturnScroll:null
+ ticketReturnScroll=null
  selectedTicket=null
  if(drawer.open)drawer.close()
  render()
  const trigger=[...board.querySelectorAll('[data-ticket-id]')].find(button=>button.dataset.ticketId===id)
  const topicToggle=[...board.querySelectorAll('[data-topic]')].find(button=>button.dataset.topic===ticketTopic)
  ;(trigger??topicToggle??$('#topic-search'))?.focus({preventScroll:true})
+ if(restoreScroll)window.scrollTo({left:restoreScroll.x,top:restoreScroll.y,behavior:'instant'})
 }
 drawer.addEventListener('cancel',event=>{event.preventDefault();closeTicket()})
 drawer.onclick=e=>{if(e.clientX<drawer.getBoundingClientRect().left)closeTicket()}
 desktopTicketView.addEventListener('change',()=>{
  if(!selectedTicket||!currentUser)return
+ if(!desktopTicketView.matches)ticketReturnScroll={x:window.scrollX,y:window.scrollY}
  render()
- focusTicketClose()
+ focusTicketPanel()
 })
 
 const authPanel=$('#auth-panel'),authForm=$('#auth-form'),authStatus=$('#auth-status')
